@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: your name and a one-line description (shows in search results and link previews) -->
+  <title>Your Name — Projects</title>
+  <meta name="description" content="Projects and experiments by Your Name.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #EEF0EC;
+      --ink: #1C2321;
+      --muted: #5E6763;
+      --rule: #C4C9C1;
+      --cobalt: #2B4ACB;
+      --cobalt-soft: #DDE2F6;
+
+      --sans: "Bricolage Grotesque", system-ui, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
+
+      --measure: 62ch;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+
+    a { color: var(--cobalt); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 1.75rem;
+      font-size: 0.9375rem;
+    }
+    .site-header .handle { font-weight: 600; color: var(--ink); text-decoration: none; }
+    .site-header nav { display: flex; gap: 1.25rem; }
+
+    /* ---------- Intro ---------- */
+    .intro { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+
+    .intro h1 {
+      margin: 0;
+      font-weight: 800;
+      font-size: clamp(3rem, 11vw, 8.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      font-variation-settings: "opsz" 96;
+    }
+
+    .intro p {
+      max-width: 30ch;
+      margin: 1.75rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    /* ---------- Section headings ---------- */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.5rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .section-head span { color: var(--muted); font-size: 0.9375rem; }
+
+    /* ---------- Project index ---------- */
+    .projects { list-style: none; margin: 0; padding: 0; }
+
+    .project { border-bottom: 1px solid var(--rule); }
+
+    .project summary {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) 1.5rem;
+      gap: 1.25rem;
+      align-items: baseline;
+      padding: 1.1rem 0.25rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .project summary::-webkit-details-marker { display: none; }
+
+    .project .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .project .name {
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    .project .what { color: var(--muted); }
+
+    .project .toggle {
+      justify-self: end;
+      width: 1.25rem; height: 1.25rem;
+      position: relative;
+      align-self: center;
+    }
+    .project .toggle::before, .project .toggle::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 2px;
+      background: var(--ink);
+      transform: translateY(-50%);
+      transition: transform 0.2s ease;
+    }
+    .project .toggle::after { transform: translateY(-50%) rotate(90deg); }
+    .project[open] .toggle::after { transform: translateY(-50%) rotate(0deg); }
+
+    .project summary:hover .name,
+    .project[open] .name { color: var(--cobalt); }
+
+    .project .body {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) 1.5rem;
+      gap: 1.25rem;
+      padding: 0 0.25rem 1.75rem;
+    }
+    .project .body > .detail { grid-column: 3 / 4; }
+    .project .body > .meta { grid-column: 2 / 3; }
+
+    .project .detail p {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-size: 1.1875rem;
+      line-height: 1.55;
+      max-width: var(--measure);
+    }
+
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 600; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+    .tags li {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 0.875rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+    }
+
+    /* ---------- About ---------- */
+    .about { padding-top: clamp(4rem, 10vw, 7rem); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-top: 1.5rem;
+    }
+    .about-grid .prose p {
+      margin: 0 0 1.1rem;
+      font-family: var(--serif);
+      font-size: 1.1875rem;
+      line-height: 1.6;
+      max-width: var(--measure);
+    }
+    .about-grid h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; }
+    .about-grid ul { margin: 0 0 1.75rem; padding: 0; list-style: none; }
+    .about-grid li { padding: 0.35rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      margin-top: clamp(5rem, 12vw, 9rem);
+      background: var(--cobalt);
+      color: var(--paper);
+    }
+    .contact .wrap { padding-top: clamp(3rem, 8vw, 5rem); padding-bottom: 2.5rem; }
+    .contact p { margin: 0; font-size: 1.125rem; }
+    .contact .email {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--paper);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 6vw, 4.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      word-break: break-word;
+    }
+    .contact :focus-visible { outline-color: var(--paper); }
+    .contact .small {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      margin-top: clamp(3rem, 8vw, 5rem);
+      font-size: 0.9375rem;
+      opacity: 0.85;
+    }
+    .contact .small a { color: var(--paper); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 720px) {
+      .project summary {
+        grid-template-columns: minmax(0, 1fr) 1.25rem;
+        grid-template-areas: "year toggle" "name toggle" "what what";
+        gap: 0.2rem 1rem;
+      }
+      .project .year { grid-area: year; font-size: 0.9375rem; }
+      .project .name { grid-area: name; }
+      .project .what { grid-area: what; margin-top: 0.25rem; }
+      .project .toggle { grid-area: toggle; }
+      .project .body { display: block; }
+      .project .body > .meta { margin: 0.75rem 0 1rem; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap site-header">
+    <!-- EDIT: your GitHub username -->
+    <a class="handle" href="#">@yourusername</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap intro">
+      <!-- EDIT: your name and one or two sentences about what you make -->
+      <h1>Your<br>Name</h1>
+      <p>I build small, useful things for the web and write about what I learn along the way.</p>
+    </section>
+
+    <section class="wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <span>Newest first</span>
+      </div>
+
+      <!--
+        EDIT: one <li> block per project.
+        To add a project, copy everything from <li class="project-item"> to its </li> and change the text.
+        Add `open` to <details> if you want a project expanded when the page loads.
+      -->
+      <ul class="projects">
+
+        <li class="project-item">
+          <details class="project" open>
+            <summary>
+              <span class="year">2026</span>
+              <span class="name">Pocket Weather</span>
+              <span class="what">A tiny forecast app that tells you whether to bring a jacket</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="meta">
+                <ul class="tags"><li>JavaScript</li><li>API</li><li>PWA</li></ul>
+              </div>
+              <div class="detail">
+                <p>Pulls the hourly forecast for where you are and turns it into one plain answer. Works offline after the first visit and installs to your phone's home screen.</p>
+                <div class="links">
+                  <a href="#">Try it</a>
+                  <a href="#">Source code</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="project-item">
+          <details class="project">
+            <summary>
+              <span class="year">2026</span>
+              <span class="name">Recipe Scaler</span>
+              <span class="what">Paste a recipe, change the servings, get new amounts</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="meta">
+                <ul class="tags"><li>Python</li><li>Flask</li></ul>
+              </div>
+              <div class="detail">
+                <p>Reads ingredient lines, understands units like cups and grams, and converts between them. Built because I kept doing the maths wrong on the back of envelopes.</p>
+                <div class="links">
+                  <a href="#">Try it</a>
+                  <a href="#">Source code</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="project-item">
+          <details class="project">
+            <summary>
+              <span class="year">2025</span>
+              <span class="name">Habit Grid</span>
+              <span class="what">A one-page tracker that colours in a square for every day you show up</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="meta">
+                <ul class="tags"><li>HTML</li><li>CSS</li><li>localStorage</li></ul>
+              </div>
+              <div class="detail">
+                <p>No accounts and no server: everything is saved in your browser. My first project that other people actually used.</p>
+                <div class="links">
+                  <a href="#">Source code</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="project-item">
+          <details class="project">
+            <summary>
+              <span class="year">2025</span>
+              <span class="name">Dotfiles</span>
+              <span class="what">My terminal and editor setup, with notes on why each setting is there</span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="body">
+              <div class="meta">
+                <ul class="tags"><li>Shell</li><li>Config</li></ul>
+              </div>
+              <div class="detail">
+                <p>A one-command install script for a fresh machine, plus a README that explains each choice so it's useful to people who don't want to copy it wholesale.</p>
+                <div class="links">
+                  <a href="#">Source code</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ul>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <!-- EDIT: a short paragraph or two about you -->
+        <div class="prose">
+          <p>I'm a developer based in Your City. I like projects small enough to finish in a weekend and useful enough that I keep opening them afterwards.</p>
+          <p>Most of what's here started as a fix for something that annoyed me. If one of them is useful to you too, I'd love to hear about it.</p>
+        </div>
+        <!-- EDIT: tools you use and what you're doing now -->
+        <aside>
+          <h3>Tools I use most</h3>
+          <ul>
+            <li>JavaScript and TypeScript</li>
+            <li>Python</li>
+            <li>HTML and CSS</li>
+            <li>Git and GitHub</li>
+          </ul>
+          <h3>Right now</h3>
+          <ul>
+            <li>Learning Rust</li>
+            <li>Rebuilding Habit Grid with sync</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <p>Want to talk about a project?</p>
+      <!-- EDIT: your email address (in both places on the next line) -->
+      <a class="email" href="mailto:you@example.com">you@example.com</a>
+      <div class="small">
+        <span>© <span id="year">2026</span> Your Name</span>
+        <span>
+          <!-- EDIT: your profile links -->
+          <a href="https://github.com/yourusername">GitHub</a> &nbsp;
+          <a href="#">LinkedIn</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
