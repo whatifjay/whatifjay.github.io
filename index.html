@@ -118,6 +118,33 @@
       color: var(--ink);
     }
 
+    .cv-link {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.7rem 1.2rem;
+      background: var(--cobalt);
+      color: var(--paper);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+
+    .cv-link:hover {
+      background: var(--ink);
+    }
+
+    .contact .cv-link {
+      margin-top: 1.75rem;
+      background: transparent;
+      color: var(--paper);
+      border: 2px solid var(--paper);
+    }
+
+    .contact .cv-link:hover {
+      background: var(--paper);
+      color: var(--cobalt);
+    }
+
     /* ---------- Section headings ---------- */
     .section-head {
       display: flex;
@@ -415,6 +442,8 @@
       <h1>João<br>Sirgado</h1>
       <p>I build data pipelines, data quality checks and the dashboards on top of them. Data analyst at BNP Paribas,
         moving into analytics engineering.</p>
+      <!-- CV: upload your CV to the repository as cv.pdf (same folder as this file) and these links will work -->
+      <a class="cv-link" href="cv.pdf" download="Joao-Sirgado-CV.pdf">Download my CV (PDF)</a>
     </section>
 
     <section class="wrap" id="projects" aria-labelledby="projects-title">
@@ -529,7 +558,7 @@
         <div class="prose">
           <p>I'm a data analyst at BNP Paribas in Lisbon, working with headcount and workforce cost data. A lot of my
             job is automation: replacing manual checks and reports with pipelines that run on their own.</p>
-          <p>I'm doing a postgraduate degree in data science at Nova IMS, and I'm moving towards analytics engineering:
+          <p>I'm doing a postgraduate degree in data science at [school], and I'm moving towards analytics engineering:
             building tested, reliable data models that analysts and finance teams can trust.</p>
         </div>
         <!-- EDIT: tools you use and what you're doing now -->
@@ -558,6 +587,8 @@
       <p>Open to analytics engineering and data engineering roles.</p>
       <!-- EDIT: your email address (in both places on the next line) -->
       <a class="email" href="mailto:joaosirgado.work@outlook.com">joaosirgado.work@outlook.com</a>
+      <br>
+      <a class="cv-link" href="cv.pdf" download="Joao-Sirgado-CV.pdf">Download my CV (PDF)</a>
       <div class="small">
         <span>© <span id="year">2026</span> João Sirgado</span>
         <span>
