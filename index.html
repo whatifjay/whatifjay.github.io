@@ -1,608 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- EDIT: your name and a one-line description (shows in search results and link previews) -->
-  <title>João Sirgado | Data and analytics engineering</title>
-  <meta name="description"
-    content="Data analyst at BNP Paribas building data pipelines, data quality checks and Power BI dashboards. Moving into analytics engineering.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
-    rel="stylesheet">
-
-  <style>
-    :root {
-      --paper: #EEF0EC;
-      --ink: #1C2321;
-      --muted: #5E6763;
-      --rule: #C4C9C1;
-      --cobalt: #2B4ACB;
-      --cobalt-soft: #DDE2F6;
-
-      --sans: "Bricolage Grotesque", system-ui, sans-serif;
-      --serif: "Newsreader", Georgia, serif;
-
-      --measure: 62ch;
-      --gutter: clamp(1.25rem, 5vw, 4rem);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      line-height: 1.5;
-    }
-
-    a {
-      color: var(--cobalt);
-      text-underline-offset: 0.18em;
-      text-decoration-thickness: 1px;
-    }
-
-    a:hover {
-      text-decoration-thickness: 2px;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--cobalt);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .wrap {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-    }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-top: 1.75rem;
-      font-size: 0.9375rem;
-    }
-
-    .site-header .handle {
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .site-header nav {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    /* ---------- Intro ---------- */
-    .intro {
-      padding-top: clamp(4rem, 12vw, 9rem);
-      padding-bottom: clamp(3rem, 8vw, 6rem);
-    }
-
-    .intro h1 {
-      margin: 0;
-      font-weight: 800;
-      font-size: clamp(3rem, 11vw, 8.5rem);
-      line-height: 0.92;
-      letter-spacing: -0.035em;
-      font-variation-settings: "opsz" 96;
-    }
-
-    .intro p {
-      max-width: 30ch;
-      margin: 1.75rem 0 0;
-      font-family: var(--serif);
-      font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-      line-height: 1.3;
-      color: var(--ink);
-    }
-
-    .cv-link {
-      display: inline-block;
-      margin-top: 2rem;
-      padding: 0.7rem 1.2rem;
-      background: var(--cobalt);
-      color: var(--paper);
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 3px;
-    }
-
-    .cv-link:hover {
-      background: var(--ink);
-    }
-
-    .contact .cv-link {
-      margin-top: 1.75rem;
-      background: transparent;
-      color: var(--paper);
-      border: 2px solid var(--paper);
-    }
-
-    .contact .cv-link:hover {
-      background: var(--paper);
-      color: var(--cobalt);
-    }
-
-    /* ---------- Section headings ---------- */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 0.5rem;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .section-head span {
-      color: var(--muted);
-      font-size: 0.9375rem;
-    }
-
-    /* ---------- Project index ---------- */
-    .projects {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .project {
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .project summary {
-      display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) 1.5rem;
-      gap: 1.25rem;
-      align-items: baseline;
-      padding: 1.1rem 0.25rem;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .project summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .project .year {
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .project .name {
-      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-    }
-
-    .project .what {
-      color: var(--muted);
-    }
-
-    .project .toggle {
-      justify-self: end;
-      width: 1.25rem;
-      height: 1.25rem;
-      position: relative;
-      align-self: center;
-    }
-
-    .project .toggle::before,
-    .project .toggle::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 2px;
-      background: var(--ink);
-      transform: translateY(-50%);
-      transition: transform 0.2s ease;
-    }
-
-    .project .toggle::after {
-      transform: translateY(-50%) rotate(90deg);
-    }
-
-    .project[open] .toggle::after {
-      transform: translateY(-50%) rotate(0deg);
-    }
-
-    .project summary:hover .name,
-    .project[open] .name {
-      color: var(--cobalt);
-    }
-
-    .project .body {
-      display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) 1.5rem;
-      gap: 1.25rem;
-      padding: 0 0.25rem 1.75rem;
-    }
-
-    .project .body>.detail {
-      grid-column: 3 / 4;
-    }
-
-    .project .body>.meta {
-      grid-column: 2 / 3;
-    }
-
-    .project .detail p {
-      margin: 0 0 1rem;
-      font-family: var(--serif);
-      font-size: 1.1875rem;
-      line-height: 1.55;
-      max-width: var(--measure);
-    }
-
-    .links span {
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-weight: 600;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .tags li {
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-size: 0.875rem;
-      padding: 0.15rem 0.55rem;
-      border-radius: 3px;
-    }
-
-    /* ---------- About ---------- */
-    .about {
-      padding-top: clamp(4rem, 10vw, 7rem);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      gap: clamp(2rem, 6vw, 5rem);
-      padding-top: 1.5rem;
-    }
-
-    .about-grid .prose p {
-      margin: 0 0 1.1rem;
-      font-family: var(--serif);
-      font-size: 1.1875rem;
-      line-height: 1.6;
-      max-width: var(--measure);
-    }
-
-    .about-grid h3 {
-      margin: 0 0 0.6rem;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .about-grid ul {
-      margin: 0 0 1.75rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    .about-grid li {
-      padding: 0.35rem 0;
-      border-bottom: 1px solid var(--rule);
-      color: var(--ink);
-    }
-
-    /* ---------- Contact ---------- */
-    .contact {
-      margin-top: clamp(5rem, 12vw, 9rem);
-      background: var(--cobalt);
-      color: var(--paper);
-    }
-
-    .contact .wrap {
-      padding-top: clamp(3rem, 8vw, 5rem);
-      padding-bottom: 2.5rem;
-    }
-
-    .contact p {
-      margin: 0;
-      font-size: 1.125rem;
-    }
-
-    .contact .email {
-      display: inline-block;
-      margin-top: 0.5rem;
-      color: var(--paper);
-      font-weight: 800;
-      font-size: clamp(1.2rem, 4.6vw, 3.25rem);
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      overflow-wrap: anywhere;
-    }
-
-    .contact :focus-visible {
-      outline-color: var(--paper);
-    }
-
-    .contact .small {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: clamp(3rem, 8vw, 5rem);
-      font-size: 0.9375rem;
-      opacity: 0.85;
-    }
-
-    .contact .small a {
-      color: var(--paper);
-    }
-
-    /* ---------- Small screens ---------- */
-    @media (max-width: 720px) {
-      .project summary {
-        grid-template-columns: minmax(0, 1fr) 1.25rem;
-        grid-template-areas: "year toggle" "name toggle" "what what";
-        gap: 0.2rem 1rem;
-      }
-
-      .project .year {
-        grid-area: year;
-        font-size: 0.9375rem;
-      }
-
-      .project .name {
-        grid-area: name;
-      }
-
-      .project .what {
-        grid-area: what;
-        margin-top: 0.25rem;
-      }
-
-      .project .toggle {
-        grid-area: toggle;
-      }
-
-      .project .body {
-        display: block;
-      }
-
-      .project .body>.meta {
-        margin: 0.75rem 0 1rem;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-  </style>
+  <title>João Sirgado · Data Analyst & Analytics Engineer</title>
+  <meta name="description" content="João Sirgado: data analyst and analytics engineer with a psychology background, building towards people analytics and data science.">
+  <script>
+    // Apply the saved theme before first paint (dark is the default).
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-
 <body>
-
-  <header class="wrap site-header">
-    <!-- EDIT: your GitHub username -->
-    <a class="handle" href="https://github.com/whatifjay">@whatifjay</a>
-    <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="wrap intro">
-      <!-- EDIT: your name and one or two sentences about what you make -->
-      <h1>João<br>Sirgado</h1>
-      <p>I build data pipelines, data quality checks and the dashboards on top of them. Data analyst at BNP Paribas,
-        moving into analytics engineering.</p>
-      <!-- CV: upload your CV to the repository as cv.pdf (same folder as this file) and these links will work -->
-      <a class="cv-link" href="cv.pdf" download="Joao-Sirgado-CV.pdf">Download my CV (PDF)</a>
-    </section>
-
-    <section class="wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-        <span>Work and side projects</span>
-      </div>
-
-      <!--
-        EDIT: one <li> block per project.
-        To add a project, copy everything from <li class="project-item"> to its </li> and change the text.
-        Add `open` to <details> if you want a project expanded when the page loads.
-      -->
-      <ul class="projects">
-
-        <li class="project-item">
-          <details class="project" open>
-            <summary>
-              <span class="year">[year]</span>
-              <span class="name">Workforce data quality pipeline</span>
-              <span class="what">Automated checks that find misclassified employee records and send them to the people
-                who own the data</span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="body">
-              <div class="meta">
-                <ul class="tags">
-                  <li>Python</li>
-                  <li>SQL</li>
-                  <li>Power BI</li>
-                </ul>
-              </div>
-              <div class="detail">
-                <p>Headcount and workforce cost reporting only works if every employee is classified correctly. I built
-                  Python scripts that prepare HR data and load it into SQL, where rules flag records that look wrong.
-                  Each flagged record goes to its data owner, and a Power BI report tracks what's been fixed.
-                  Misclassified records fell by 22%.</p>
-                <div class="links">
-                  <span>Internal work project, so there's no public code.</span>
-                </div>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="project-item">
-          <details class="project">
-            <summary>
-              <span class="year">Now</span>
-              <span class="name">End-to-end data pipeline</span>
-              <span class="what">A public dataset taken from raw files to tested data models and a dashboard</span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="body">
-              <div class="meta">
-                <ul class="tags">
-                  <li>Python</li>
-                  <li>SQL</li>
-                  <li>Databricks</li>
-                  <li>Power BI</li>
-                </ul>
-              </div>
-              <div class="detail">
-                <p>Ingesting a public dataset with Python, loading it into Databricks, modelling it in SQL with data
-                  quality tests, and publishing a Power BI dashboard on top. The goal is a pipeline anyone can rerun by
-                  following the README.</p>
-                <div class="links">
-                  <a href="https://github.com/whatifjay">Follow progress on GitHub</a>
-                </div>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="project-item">
-          <details class="project">
-            <summary>
-              <span class="year">Now</span>
-              <span class="name">Workforce cost dashboard</span>
-              <span class="what">Headcount and cost analysis on generated HR data, modelled in SQL and shown in Power
-                BI</span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="body">
-              <div class="meta">
-                <ul class="tags">
-                  <li>SQL</li>
-                  <li>Python</li>
-                  <li>Power BI</li>
-                </ul>
-              </div>
-              <div class="detail">
-                <p>A public version of the kind of reporting I do at work, built on generated data so it can be shared
-                  in full: headcount over time, cost by team and month-on-month changes.</p>
-                <div class="links">
-                  <a href="https://github.com/whatifjay">Follow progress on GitHub</a>
-                </div>
-              </div>
-            </div>
-          </details>
-        </li>
-
-      </ul>
-    </section>
-
-    <section class="wrap about" id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <h2 id="about-title">About</h2>
-      </div>
-      <div class="about-grid">
-        <!-- EDIT: a short paragraph or two about you -->
-        <div class="prose">
-          <p>I'm a data analyst at BNP Paribas in Lisbon, working with headcount and workforce cost data. A lot of my
-            job is automation: replacing manual checks and reports with pipelines that run on their own.</p>
-          <p>I'm doing a postgraduate degree in data science at Nova IMS, and I'm moving towards analytics engineering:
-            building tested, reliable data models that analysts and finance teams can trust.</p>
-        </div>
-        <!-- EDIT: tools you use and what you're doing now -->
-        <aside>
-          <h3>Tools I use most</h3>
-          <ul>
-            <li>SQL</li>
-            <li>Python (pandas)</li>
-            <li>Power BI</li>
-            <li>Azure SQL and Databricks</li>
-            <li>AWS</li>
-            <li>Git and GitHub</li>
-          </ul>
-          <h3>Right now</h3>
-          <ul>
-            <li>Postgraduate degree in data science</li>
-            <li>Building an end-to-end pipeline on Databricks</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="contact" id="contact">
-    <div class="wrap">
-      <p>Open to analytics engineering and data engineering roles.</p>
-      <!-- EDIT: your email address (in both places on the next line) -->
-      <a class="email" href="mailto:joaosirgado.work@outlook.com">joaosirgado.work@outlook.com</a>
-      <br>
-      <a class="cv-link" href="cv.pdf" download="Joao-Sirgado-CV.pdf">Download my CV (PDF)</a>
-      <div class="small">
-        <span>© <span id="year">2026</span> João Sirgado</span>
-        <span>
-          <!-- EDIT: your profile links -->
-          <a href="https://github.com/whatifjay">GitHub</a> &nbsp;
-          <a href="https://www.linkedin.com/in/joao-sirgado/">LinkedIn</a>
-        </span>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <div>
+        <div class="brand-name" id="side-name"></div>
+        <div class="brand-role" id="side-role"></div>
       </div>
     </div>
-  </footer>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#career">Career</a>
+      <a href="#toolkit">Toolkit &amp; projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+    <div class="side-links" id="side-links"></div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Light mode</span>
+    </button>
+  </aside>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <main class="main">
+    <header class="topbar" id="overview">
+      <div>
+        <div class="crumb">Portfolio <span aria-hidden="true">/</span> Overview</div>
+        <h1 id="name"></h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+      <div class="topbar-meta">
+        <span class="updated" id="updated"></span>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+    <section class="grid">
+      <article class="card profile span-7">
+        <h2 class="card-title">About</h2>
+        <div id="about"></div>
+        <dl class="facts" id="facts"></dl>
+        <div class="contact" id="contact"></div>
+      </article>
+      <article class="card heading span-5">
+        <h2 class="card-title">Where I'm heading</h2>
+        <dl class="heading-list" id="heading"></dl>
+      </article>
+    </section>
+
+    <section class="grid" id="career">
+      <article class="card span-12" data-view="chart">
+        <header class="card-head">
+          <div>
+            <h2 class="card-title">Career timeline</h2>
+            <p class="card-sub">Work, education and certificates over time</p>
+          </div>
+          <div class="seg" role="group" aria-label="Timeline view">
+            <button type="button" data-set-view="chart" aria-pressed="true">Chart</button>
+            <button type="button" data-set-view="table" aria-pressed="false">Table</button>
+          </div>
+        </header>
+        <div class="legend" id="timeline-legend"></div>
+        <div class="chart" id="timeline-chart"></div>
+        <div class="table-view" id="timeline-table"></div>
+      </article>
+    </section>
+
+    <section id="toolkit">
+      <div class="section-head">
+        <h2 class="section-title">Toolkit &amp; projects</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter toolkit and projects by category"></div>
+      </div>
+      <div class="grid">
+        <article class="card span-5" data-view="chart">
+          <header class="card-head">
+            <div>
+              <h2 class="card-title">Toolkit over time</h2>
+              <p class="card-sub">From first use to today</p>
+            </div>
+            <div class="seg" role="group" aria-label="Toolkit view">
+              <button type="button" data-set-view="chart" aria-pressed="true">Chart</button>
+              <button type="button" data-set-view="table" aria-pressed="false">Table</button>
+            </div>
+          </header>
+          <div class="legend" id="tools-legend"></div>
+          <div class="chart" id="tools-chart"></div>
+          <div class="table-view" id="tools-table"></div>
+        </article>
+
+        <article class="card span-7">
+          <header class="card-head">
+            <div>
+              <h2 class="card-title">Project pipeline</h2>
+              <p class="card-sub" id="projects-sub"></p>
+            </div>
+          </header>
+          <div class="table-wrap">
+            <table class="data-table" id="projects-table"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-7" id="experience">
+        <h2 class="card-title">Experience</h2>
+        <div id="experience-list"></div>
+      </article>
+      <article class="card span-5" id="education">
+        <h2 class="card-title">Education &amp; research</h2>
+        <div id="education-list"></div>
+        <h3 class="sub-title">Certificates</h3>
+        <div id="certificate-list"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-text"></span>
+    </footer>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/profile.js"></script>
+  <script src="assets/app.js"></script>
 </body>
-
 </html>
