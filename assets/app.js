@@ -239,7 +239,7 @@
       ...allRoles().map((r) => ({ kind: "Work", title: r.title, org: r.employer, start: r.start, end: r.end })),
       ...P.education.map((e) => ({ kind: "Education", title: e.title, org: e.org, start: e.start, end: e.end, expectedEnd: e.expectedEnd, note: e.note })),
       ...P.certificates.map((c) => ({ kind: "Certificate", title: c.title, org: c.org, start: c.start, end: c.end })),
-    ].sort((a, b) => a.start.localeCompare(b.start) || a.kind.localeCompare(b.kind));
+    ].sort((a, b) => b.start.localeCompare(a.start) || a.kind.localeCompare(b.kind)); // most recent first
   }
 
   function renderTimeline() {
