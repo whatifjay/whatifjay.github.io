@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- EDIT: your name and a one-line description (shows in search results and link previews) -->
-  <title>Your Name — Projects</title>
-  <meta name="description" content="Projects and experiments by Your Name.">
+  <title>João Sirgado | Data and analytics engineering</title>
+  <meta name="description"
+    content="Data analyst at BNP Paribas building data pipelines, data quality checks and Power BI dashboards. Moving into analytics engineering.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -27,9 +31,15 @@
       --gutter: clamp(1.25rem, 5vw, 4rem);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       margin: 0;
@@ -40,12 +50,27 @@
       line-height: 1.5;
     }
 
-    a { color: var(--cobalt); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-    a:hover { text-decoration-thickness: 2px; }
+    a {
+      color: var(--cobalt);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+    }
 
-    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
 
-    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); }
+    :focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
 
     /* ---------- Header ---------- */
     .site-header {
@@ -57,11 +82,23 @@
       padding-top: 1.75rem;
       font-size: 0.9375rem;
     }
-    .site-header .handle { font-weight: 600; color: var(--ink); text-decoration: none; }
-    .site-header nav { display: flex; gap: 1.25rem; }
+
+    .site-header .handle {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 1.25rem;
+    }
 
     /* ---------- Intro ---------- */
-    .intro { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+    .intro {
+      padding-top: clamp(4rem, 12vw, 9rem);
+      padding-bottom: clamp(3rem, 8vw, 6rem);
+    }
 
     .intro h1 {
       margin: 0;
@@ -89,18 +126,29 @@
       border-bottom: 2px solid var(--ink);
       padding-bottom: 0.5rem;
     }
+
     .section-head h2 {
       margin: 0;
       font-size: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
-    .section-head span { color: var(--muted); font-size: 0.9375rem; }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
 
     /* ---------- Project index ---------- */
-    .projects { list-style: none; margin: 0; padding: 0; }
+    .projects {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
 
-    .project { border-bottom: 1px solid var(--rule); }
+    .project {
+      border-bottom: 1px solid var(--rule);
+    }
 
     .project summary {
       display: grid;
@@ -111,37 +159,60 @@
       cursor: pointer;
       list-style: none;
     }
-    .project summary::-webkit-details-marker { display: none; }
 
-    .project .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .project summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project .year {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .project .name {
       font-size: clamp(1.25rem, 2.4vw, 1.75rem);
       font-weight: 600;
       letter-spacing: -0.015em;
       line-height: 1.15;
     }
-    .project .what { color: var(--muted); }
+
+    .project .what {
+      color: var(--muted);
+    }
 
     .project .toggle {
       justify-self: end;
-      width: 1.25rem; height: 1.25rem;
+      width: 1.25rem;
+      height: 1.25rem;
       position: relative;
       align-self: center;
     }
-    .project .toggle::before, .project .toggle::after {
+
+    .project .toggle::before,
+    .project .toggle::after {
       content: "";
       position: absolute;
-      left: 0; right: 0; top: 50%;
+      left: 0;
+      right: 0;
+      top: 50%;
       height: 2px;
       background: var(--ink);
       transform: translateY(-50%);
       transition: transform 0.2s ease;
     }
-    .project .toggle::after { transform: translateY(-50%) rotate(90deg); }
-    .project[open] .toggle::after { transform: translateY(-50%) rotate(0deg); }
+
+    .project .toggle::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    .project[open] .toggle::after {
+      transform: translateY(-50%) rotate(0deg);
+    }
 
     .project summary:hover .name,
-    .project[open] .name { color: var(--cobalt); }
+    .project[open] .name {
+      color: var(--cobalt);
+    }
 
     .project .body {
       display: grid;
@@ -149,8 +220,14 @@
       gap: 1.25rem;
       padding: 0 0.25rem 1.75rem;
     }
-    .project .body > .detail { grid-column: 3 / 4; }
-    .project .body > .meta { grid-column: 2 / 3; }
+
+    .project .body>.detail {
+      grid-column: 3 / 4;
+    }
+
+    .project .body>.meta {
+      grid-column: 2 / 3;
+    }
 
     .project .detail p {
       margin: 0 0 1rem;
@@ -160,9 +237,27 @@
       max-width: var(--measure);
     }
 
-    .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 600; }
+    .links span {
+      font-weight: 400;
+      color: var(--muted);
+    }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
     .tags li {
       background: var(--cobalt-soft);
       color: var(--cobalt);
@@ -172,13 +267,17 @@
     }
 
     /* ---------- About ---------- */
-    .about { padding-top: clamp(4rem, 10vw, 7rem); }
+    .about {
+      padding-top: clamp(4rem, 10vw, 7rem);
+    }
+
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       gap: clamp(2rem, 6vw, 5rem);
       padding-top: 1.5rem;
     }
+
     .about-grid .prose p {
       margin: 0 0 1.1rem;
       font-family: var(--serif);
@@ -186,9 +285,24 @@
       line-height: 1.6;
       max-width: var(--measure);
     }
-    .about-grid h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; }
-    .about-grid ul { margin: 0 0 1.75rem; padding: 0; list-style: none; }
-    .about-grid li { padding: 0.35rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
+
+    .about-grid h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .about-grid ul {
+      margin: 0 0 1.75rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .about-grid li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
 
     /* ---------- Contact ---------- */
     .contact {
@@ -196,26 +310,45 @@
       background: var(--cobalt);
       color: var(--paper);
     }
-    .contact .wrap { padding-top: clamp(3rem, 8vw, 5rem); padding-bottom: 2.5rem; }
-    .contact p { margin: 0; font-size: 1.125rem; }
+
+    .contact .wrap {
+      padding-top: clamp(3rem, 8vw, 5rem);
+      padding-bottom: 2.5rem;
+    }
+
+    .contact p {
+      margin: 0;
+      font-size: 1.125rem;
+    }
+
     .contact .email {
       display: inline-block;
       margin-top: 0.5rem;
       color: var(--paper);
       font-weight: 800;
-      font-size: clamp(1.75rem, 6vw, 4.5rem);
+      font-size: clamp(1.2rem, 4.6vw, 3.25rem);
       letter-spacing: -0.03em;
       line-height: 1.05;
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
-    .contact :focus-visible { outline-color: var(--paper); }
+
+    .contact :focus-visible {
+      outline-color: var(--paper);
+    }
+
     .contact .small {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
       margin-top: clamp(3rem, 8vw, 5rem);
       font-size: 0.9375rem;
       opacity: 0.85;
     }
-    .contact .small a { color: var(--paper); }
+
+    .contact .small a {
+      color: var(--paper);
+    }
 
     /* ---------- Small screens ---------- */
     @media (max-width: 720px) {
@@ -224,25 +357,51 @@
         grid-template-areas: "year toggle" "name toggle" "what what";
         gap: 0.2rem 1rem;
       }
-      .project .year { grid-area: year; font-size: 0.9375rem; }
-      .project .name { grid-area: name; }
-      .project .what { grid-area: what; margin-top: 0.25rem; }
-      .project .toggle { grid-area: toggle; }
-      .project .body { display: block; }
-      .project .body > .meta { margin: 0.75rem 0 1rem; }
-      .about-grid { grid-template-columns: 1fr; }
+
+      .project .year {
+        grid-area: year;
+        font-size: 0.9375rem;
+      }
+
+      .project .name {
+        grid-area: name;
+      }
+
+      .project .what {
+        grid-area: what;
+        margin-top: 0.25rem;
+      }
+
+      .project .toggle {
+        grid-area: toggle;
+      }
+
+      .project .body {
+        display: block;
+      }
+
+      .project .body>.meta {
+        margin: 0.75rem 0 1rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+      * {
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header class="wrap site-header">
     <!-- EDIT: your GitHub username -->
-    <a class="handle" href="#">@yourusername</a>
+    <a class="handle" href="https://github.com/whatifjay">@whatifjay</a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
@@ -253,14 +412,15 @@
   <main>
     <section class="wrap intro">
       <!-- EDIT: your name and one or two sentences about what you make -->
-      <h1>Your<br>Name</h1>
-      <p>I build small, useful things for the web and write about what I learn along the way.</p>
+      <h1>João<br>Sirgado</h1>
+      <p>I build data pipelines, data quality checks and the dashboards on top of them. Data analyst at BNP Paribas,
+        moving into analytics engineering.</p>
     </section>
 
     <section class="wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <span>Newest first</span>
+        <span>Work and side projects</span>
       </div>
 
       <!--
@@ -273,20 +433,27 @@
         <li class="project-item">
           <details class="project" open>
             <summary>
-              <span class="year">2026</span>
-              <span class="name">Pocket Weather</span>
-              <span class="what">A tiny forecast app that tells you whether to bring a jacket</span>
+              <span class="year">[year]</span>
+              <span class="name">Workforce data quality pipeline</span>
+              <span class="what">Automated checks that find misclassified employee records and send them to the people
+                who own the data</span>
               <span class="toggle" aria-hidden="true"></span>
             </summary>
             <div class="body">
               <div class="meta">
-                <ul class="tags"><li>JavaScript</li><li>API</li><li>PWA</li></ul>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>SQL</li>
+                  <li>Power BI</li>
+                </ul>
               </div>
               <div class="detail">
-                <p>Pulls the hourly forecast for where you are and turns it into one plain answer. Works offline after the first visit and installs to your phone's home screen.</p>
+                <p>Headcount and workforce cost reporting only works if every employee is classified correctly. I built
+                  Python scripts that prepare HR data and load it into SQL, where rules flag records that look wrong.
+                  Each flagged record goes to its data owner, and a Power BI report tracks what's been fixed.
+                  Misclassified records fell by 22%.</p>
                 <div class="links">
-                  <a href="#">Try it</a>
-                  <a href="#">Source code</a>
+                  <span>Internal work project, so there's no public code.</span>
                 </div>
               </div>
             </div>
@@ -296,20 +463,26 @@
         <li class="project-item">
           <details class="project">
             <summary>
-              <span class="year">2026</span>
-              <span class="name">Recipe Scaler</span>
-              <span class="what">Paste a recipe, change the servings, get new amounts</span>
+              <span class="year">Now</span>
+              <span class="name">End-to-end data pipeline</span>
+              <span class="what">A public dataset taken from raw files to tested data models and a dashboard</span>
               <span class="toggle" aria-hidden="true"></span>
             </summary>
             <div class="body">
               <div class="meta">
-                <ul class="tags"><li>Python</li><li>Flask</li></ul>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>SQL</li>
+                  <li>Databricks</li>
+                  <li>Power BI</li>
+                </ul>
               </div>
               <div class="detail">
-                <p>Reads ingredient lines, understands units like cups and grams, and converts between them. Built because I kept doing the maths wrong on the back of envelopes.</p>
+                <p>Ingesting a public dataset with Python, loading it into Databricks, modelling it in SQL with data
+                  quality tests, and publishing a Power BI dashboard on top. The goal is a pipeline anyone can rerun by
+                  following the README.</p>
                 <div class="links">
-                  <a href="#">Try it</a>
-                  <a href="#">Source code</a>
+                  <a href="https://github.com/whatifjay">Follow progress on GitHub</a>
                 </div>
               </div>
             </div>
@@ -319,41 +492,25 @@
         <li class="project-item">
           <details class="project">
             <summary>
-              <span class="year">2025</span>
-              <span class="name">Habit Grid</span>
-              <span class="what">A one-page tracker that colours in a square for every day you show up</span>
+              <span class="year">Now</span>
+              <span class="name">Workforce cost dashboard</span>
+              <span class="what">Headcount and cost analysis on generated HR data, modelled in SQL and shown in Power
+                BI</span>
               <span class="toggle" aria-hidden="true"></span>
             </summary>
             <div class="body">
               <div class="meta">
-                <ul class="tags"><li>HTML</li><li>CSS</li><li>localStorage</li></ul>
+                <ul class="tags">
+                  <li>SQL</li>
+                  <li>Python</li>
+                  <li>Power BI</li>
+                </ul>
               </div>
               <div class="detail">
-                <p>No accounts and no server: everything is saved in your browser. My first project that other people actually used.</p>
+                <p>A public version of the kind of reporting I do at work, built on generated data so it can be shared
+                  in full: headcount over time, cost by team and month-on-month changes.</p>
                 <div class="links">
-                  <a href="#">Source code</a>
-                </div>
-              </div>
-            </div>
-          </details>
-        </li>
-
-        <li class="project-item">
-          <details class="project">
-            <summary>
-              <span class="year">2025</span>
-              <span class="name">Dotfiles</span>
-              <span class="what">My terminal and editor setup, with notes on why each setting is there</span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="body">
-              <div class="meta">
-                <ul class="tags"><li>Shell</li><li>Config</li></ul>
-              </div>
-              <div class="detail">
-                <p>A one-command install script for a fresh machine, plus a README that explains each choice so it's useful to people who don't want to copy it wholesale.</p>
-                <div class="links">
-                  <a href="#">Source code</a>
+                  <a href="https://github.com/whatifjay">Follow progress on GitHub</a>
                 </div>
               </div>
             </div>
@@ -370,22 +527,26 @@
       <div class="about-grid">
         <!-- EDIT: a short paragraph or two about you -->
         <div class="prose">
-          <p>I'm a developer based in Your City. I like projects small enough to finish in a weekend and useful enough that I keep opening them afterwards.</p>
-          <p>Most of what's here started as a fix for something that annoyed me. If one of them is useful to you too, I'd love to hear about it.</p>
+          <p>I'm a data analyst at BNP Paribas in Lisbon, working with headcount and workforce cost data. A lot of my
+            job is automation: replacing manual checks and reports with pipelines that run on their own.</p>
+          <p>I'm doing a postgraduate degree in data science at Nova IMS, and I'm moving towards analytics engineering:
+            building tested, reliable data models that analysts and finance teams can trust.</p>
         </div>
         <!-- EDIT: tools you use and what you're doing now -->
         <aside>
           <h3>Tools I use most</h3>
           <ul>
-            <li>JavaScript and TypeScript</li>
-            <li>Python</li>
-            <li>HTML and CSS</li>
+            <li>SQL</li>
+            <li>Python (pandas)</li>
+            <li>Power BI</li>
+            <li>Azure SQL and Databricks</li>
+            <li>AWS</li>
             <li>Git and GitHub</li>
           </ul>
           <h3>Right now</h3>
           <ul>
-            <li>Learning Rust</li>
-            <li>Rebuilding Habit Grid with sync</li>
+            <li>Postgraduate degree in data science</li>
+            <li>Building an end-to-end pipeline on Databricks</li>
           </ul>
         </aside>
       </div>
@@ -394,15 +555,15 @@
 
   <footer class="contact" id="contact">
     <div class="wrap">
-      <p>Want to talk about a project?</p>
+      <p>Open to analytics engineering and data engineering roles.</p>
       <!-- EDIT: your email address (in both places on the next line) -->
-      <a class="email" href="mailto:you@example.com">you@example.com</a>
+      <a class="email" href="mailto:joaosirgado.work@outlook.com">joaosirgado.work@outlook.com</a>
       <div class="small">
-        <span>© <span id="year">2026</span> Your Name</span>
+        <span>© <span id="year">2026</span> João Sirgado</span>
         <span>
           <!-- EDIT: your profile links -->
-          <a href="https://github.com/yourusername">GitHub</a> &nbsp;
-          <a href="#">LinkedIn</a>
+          <a href="https://github.com/whatifjay">GitHub</a> &nbsp;
+          <a href="https://www.linkedin.com/in/joao-sirgado/">LinkedIn</a>
         </span>
       </div>
     </div>
@@ -412,4 +573,5 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
+
 </html>
