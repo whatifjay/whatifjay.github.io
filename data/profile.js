@@ -10,19 +10,20 @@
 window.PROFILE = {
   name: "João Sirgado",
   role: "Data Analyst & Analytics Engineer",
-  tagline: "Data analyst with a psychology background, building towards people analytics and data science.",
+  tagline: "Data analyst and analytics engineer with a psychology background, growing into data science.",
   location: "Lisbon, Portugal",
   updated: "2026-12",
 
   about: [
     "Data analyst and analytics engineer at BNP Paribas CIB, where I build automated workforce reporting (headcount, turnover and forecasts) in Python and SQL.",
-    "I came to data from psychology, where I learned to measure people-related questions carefully. I'm now doing a postgraduate in data science to bring machine learning to them.",
+    "I came to data from psychology, where I learned to measure things carefully and question the numbers. I'm now doing a postgraduate in data science to add machine learning and big-data tools to my work.",
   ],
   languages: "Portuguese (native) · English (fluent) · Spanish (basic)",
   outside: "Olympic weightlifting, CrossFit, long-distance running, building computers",
 
   heading: {
-    target: "Data scientist in people analytics",
+    target: "Data scientist",
+    interests: ["Machine learning", "Forecasting", "Analytics engineering", "People & workforce data"],
     now: [
       "Analytics engineering at work: SQL models and automated reporting",
       "Postgrad: machine learning and big data (Databricks, PySpark)",
@@ -184,8 +185,8 @@ window.PROFILE = {
     {
       title: "Analytics engineering pipeline",
       status: "Planned",
-      goal: "Model an open HR dataset into tested, documented tables that feed a dashboard.",
-      dataset: "Open HR dataset loaded into DuckDB",
+      goal: "Model a large open dataset into tested, documented tables that feed a dashboard.",
+      dataset: "NYC TLC taxi trips (public), loaded into DuckDB",
       techniques: ["Dimensional modelling", "Data tests", "Documentation", "CI"],
       tools: ["SQL", "DuckDB", "dbt", "Power BI"],
       url: "",

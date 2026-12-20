@@ -27,6 +27,8 @@
     }
     return el;
   }
+  // replaceChildren() would turn null into the text "null"; skip empty kids.
+  const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
   const h = (tag, attrs, ...kids) => build((t) => document.createElement(t), tag, attrs, kids);
   const s = (tag, attrs, ...kids) => build((t) => document.createElementNS(SVGNS, t), tag, attrs, kids);
 
@@ -93,7 +95,7 @@
   // ── Tooltip ──
   const tip = $("#tooltip");
   function showTip(pos, { title, rows = [], notes = [] }) {
-    tip.replaceChildren(
+    fill(tip, 
       title ? h("div", { class: "tt-title" }, title) : null,
       ...rows.map((r) =>
         h("div", { class: "tt-row" },
@@ -132,7 +134,7 @@
   }
 
   function tableView(container, headers, rows, numericCols = []) {
-    container.replaceChildren(
+    fill(container, 
       h("div", { class: "table-wrap" },
         h("table", { class: "data-table" },
           h("thead", {}, h("tr", {}, headers.map((t, i) => h("th", { class: numericCols.includes(i) ? "num" : null }, t)))),
@@ -156,29 +158,19 @@
   }
 
   // ═════════════════════════ Header, KPIs, About ═════════════════════════
+  function linkEl(l, cls) {
+    const url = safeUrl(l.url);
+    return url ? h("a", { class: cls, href: url, target: isExternal(url) ? "_blank" : null, rel: "noopener" }, l.label) : null;
+  }
+
   function renderHeader() {
     const initials = P.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
     const avatar = $("#avatar");
     if (P.photo) avatar.style.backgroundImage = `url("${encodeURI(P.photo)}")`;
     else avatar.textContent = initials;
-    $("#side-name").textContent = P.name;
-    $("#side-role").textContent = P.role;
-    $("#name").textContent = P.name;
-    $("#tagline").textContent = P.tagline;
-    $("#updated").textContent = P.updated ? `Updated ${fmtYM(P.updated)}` : "";
-
-    const linkEl = (l, cls) => {
-      const url = safeUrl(l.url);
-      return url ? h("a", { class: cls, href: url, target: isExternal(url) ? "_blank" : null, rel: "noopener" }, l.label) : null;
-    };
-    $("#side-links").replaceChildren(
-      ...P.links.map((l) => linkEl(l)),
-      emailAddress() ? h("a", { href: "#", class: "internal", onclick: (e) => { e.preventDefault(); copyEmail(); } }, "Copy email") : null);
-    $("#contact").replaceChildren(
-      emailAddress() ? h("a", { class: "btn primary", href: "#", onclick: (e) => { e.preventDefault(); location.href = `mailto:${emailAddress()}`; } }, "Email me") : null,
-      emailAddress() ? h("button", { class: "btn", type: "button", onclick: copyEmail }, "Copy email") : null,
-      ...P.links.map((l) => linkEl(l, "btn")));
-    $("#footer-text").textContent = `© ${NOW.getFullYear()} ${P.name} · Built with plain HTML, CSS and SVG`;
+    $("#brand-name").textContent = P.name;
+    $("#brand-role").textContent = P.role;
+    fill($("#top-links"), ...P.links.map((l) => linkEl(l)));
   }
 
   function renderKpis() {
@@ -194,11 +186,10 @@
         h("div", { class: "kpi-label" }, label),
         h("div", { class: "kpi-value" }, value, unit ? h("small", {}, unit) : null),
         extra || null,
-        h("div", { class: "kpi-foot" }, h("span", {}, foot)));
+        h("div", { class: "kpi-foot" }, foot));
 
     const tiles = [
-      tile("Experience in data", (months / 12).toFixed(1), "years",
-        firstStart ? `In data roles since ${fmtYM(firstStart)}` : ""),
+      tile("Experience in data", (months / 12).toFixed(1), "years", firstStart ? `In data roles since ${fmtYM(firstStart)}` : ""),
       tile("Tools in my stack", P.tools.length, null, `${atWork} used at work`),
       tile("Certificates", P.certificates.length, null, latestCert ? `Latest: ${latestCert.org}, ${fmtYM(latestCert.end)}` : ""),
     ];
@@ -210,11 +201,12 @@
             "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": pct },
             h("div", { class: "meter-fill", style: `width:${pct}%` })))));
     }
-    $("#kpis").replaceChildren(...tiles);
+    fill($("#kpis"), ...tiles);
   }
 
   function renderAbout() {
-    $("#about").replaceChildren(...P.about.map((p) => h("p", {}, p)));
+    $("#tagline").textContent = P.tagline;
+    fill($("#about"), ...P.about.map((p) => h("p", {}, p)));
     const current = allRoles().find((r) => !r.end);
     const studying = P.education.find((e) => !e.end);
     const facts = [
@@ -224,31 +216,56 @@
       ["Languages", P.languages],
       ["Outside work", P.outside],
     ].filter(([, v]) => v);
-    $("#facts").replaceChildren(...facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+    fill($("#facts"), ...facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+    fill($("#contact"), 
+      emailAddress() ? h("a", { class: "btn primary", href: "#", onclick: (e) => { e.preventDefault(); location.href = `mailto:${emailAddress()}`; } }, "Email me") : null,
+      emailAddress() ? h("button", { class: "btn", type: "button", onclick: copyEmail }, "Copy email") : null,
+      ...P.links.map((l) => linkEl(l, "btn")));
 
     const hd = P.heading || {};
-    $("#heading").replaceChildren(
-      ...(hd.target ? [h("dt", {}, "Target"), h("dd", { class: "target" }, hd.target)] : []),
+    fill($("#heading"), 
+      ...(hd.target ? [h("dt", {}, "Target role"), h("dd", { class: "target" }, hd.target)] : []),
+      ...(hd.interests?.length ? [h("dt", {}, "Interests"), h("dd", {}, h("div", { class: "pills" }, hd.interests.map((i) => h("span", { class: "pill" }, i))))] : []),
       ...(hd.now?.length ? [h("dt", {}, "Now"), h("dd", {}, h("ul", {}, hd.now.map((n) => h("li", {}, n))))] : []),
       ...(hd.next ? [h("dt", {}, "Next milestone"), h("dd", {}, hd.next)] : []));
   }
 
-  // ═════════════════════════ Career timeline ═════════════════════════
+  // ═════════════════════════ Career: timeline + detail ═════════════════════════
   function timelineItems() {
     return [
-      ...allRoles().map((r) => ({ kind: "Work", title: r.title, org: r.employer, start: r.start, end: r.end })),
-      ...P.education.map((e) => ({ kind: "Education", title: e.title, org: e.org, start: e.start, end: e.end, expectedEnd: e.expectedEnd, note: e.note })),
+      ...P.experience.flatMap((emp) => emp.roles.map((r) => ({
+        kind: "Work", title: r.title, org: emp.employer, start: r.start, end: r.end,
+        type: r.type, team: r.team, location: emp.location, highlights: r.highlights, employer: emp,
+      }))),
+      ...P.education.map((e) => ({
+        kind: "Education", title: e.title, org: e.org, start: e.start, end: e.end,
+        type: e.kind, expectedEnd: e.expectedEnd, note: e.note, research: e.research,
+      })),
       ...P.certificates.map((c) => ({ kind: "Certificate", title: c.title, org: c.org, start: c.start, end: c.end })),
-    ].sort((a, b) => b.start.localeCompare(a.start) || a.kind.localeCompare(b.kind)); // most recent first
+    ]
+      .map((it) => ({ ...it, key: `${it.kind}|${it.title}|${it.start}` }))
+      .sort((a, b) => b.start.localeCompare(a.start) || a.kind.localeCompare(b.kind)); // most recent first
+  }
+
+  const TIMELINE = timelineItems();
+  let selectedKey = (TIMELINE.find((i) => i.kind === "Work" && !i.end) || TIMELINE[0]).key;
+
+  function select(key, { focus = false } = {}) {
+    selectedKey = key;
+    renderTimeline();
+    renderDetail();
+    if (focus) $(`#timeline-chart [data-key="${CSS.escape(key)}"]`)?.focus();
   }
 
   function renderTimeline() {
     const box = $("#timeline-chart");
     const W = box.clientWidth;
     if (!W) return;
-    const items = timelineItems();
+    const items = TIMELINE;
     const labelW = Math.min(280, Math.round(W * 0.36));
-    const top = 22, rowH = 38, axisH = 24, right = 8;
+    const top = 22, axisH = 24, right = 8;
+    const avail = box.clientHeight;
+    const rowH = avail > 120 ? Math.max(30, Math.min(64, Math.floor((avail - top - axisH) / items.length))) : 38;
     const H = top + items.length * rowH + axisH;
     const y0 = Math.min(...items.map((i) => startDate(i.start).getFullYear()));
     const lastDate = new Date(Math.max(NOW, ...items.filter((i) => i.expectedEnd && !i.end).map((i) => endDate(i.expectedEnd))));
@@ -260,6 +277,13 @@
 
     const svg = s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Career timeline of work, education and certificates" });
     box.replaceChildren(svg);
+
+    // Row bands first so they sit under everything.
+    const bands = items.map((it, i) => {
+      const band = s("rect", { class: `row-band${it.key === selectedKey ? " selected" : ""}`, x: -6, y: top + i * rowH + 1, width: W + 6, height: rowH - 2, rx: 6 });
+      svg.append(band);
+      return band;
+    });
 
     const bandW = plotW / (y1 - y0);
     const step = Math.max(1, Math.ceil(40 / bandW));
@@ -288,8 +312,9 @@
         svg.append(rest);
         marks.push(rest);
       }
-      const hit = s("rect", { class: "hit", x: 0, y: cy - rowH / 2, width: W, height: rowH,
-        "aria-label": `${it.kind}: ${it.title}, ${it.org}, ${dateRange(it.start, it.end, it.expectedEnd)}` });
+      const hit = s("rect", { class: "hit clickable", x: 0, y: cy - rowH / 2, width: W, height: rowH, "data-key": it.key, role: "button",
+        "aria-pressed": String(it.key === selectedKey),
+        "aria-label": `${it.kind}: ${it.title}, ${it.org}, ${dateRange(it.start, it.end, it.expectedEnd)}. Press Enter for details.` });
       svg.append(hit);
       truncate(t1El, labelW - 14);
       truncate(t2El, labelW - 14);
@@ -298,6 +323,17 @@
         rows: [{ color, value: it.title }],
         notes: [it.org, `${dateRange(it.start, it.end, it.expectedEnd)} · ${fmtDuration(monthsSpan(it.start, it.end))}`, it.note],
       }));
+      hit.addEventListener("pointerenter", () => bands[i].classList.add("hovered"));
+      hit.addEventListener("pointerleave", () => bands[i].classList.remove("hovered"));
+      hit.addEventListener("click", () => select(it.key));
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(it.key, { focus: true }); }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const next = items[i + (e.key === "ArrowDown" ? 1 : -1)];
+          if (next) select(next.key, { focus: true });
+        }
+      });
     });
 
     const tx = x(NOW);
@@ -306,17 +342,57 @@
       s("text", { x: tx, y: top - 9, "text-anchor": tx > W - 70 ? "end" : "middle" }, `Today · ${MONTHS[NOW.getMonth()]} ${NOW.getFullYear()}`));
   }
 
+  function renderDetail() {
+    const items = TIMELINE;
+    const i = items.findIndex((it) => it.key === selectedKey);
+    const it = items[i];
+    const months = monthsSpan(it.start, it.end);
+    const orgLine = [it.org, it.team, it.location].filter(Boolean).join(" · ");
+
+    let context = null;
+    if (it.kind === "Work" && it.employer) {
+      const n = it.employer.roles.length;
+      context = n > 1
+        ? `One of ${n} roles at ${it.employer.employer} · ${fmtDuration(unionMonths(it.employer.roles))} there in total`
+        : null;
+    }
+    const pct = !it.end && it.expectedEnd ? Math.round(progressByTime(it.start, it.expectedEnd) * 100) : null;
+
+    fill($("#detail"), 
+      h("div", { class: "detail-kicker" }, h("i", { style: `background:${KIND_COLOR[it.kind]}` }), [it.kind, it.type].filter(Boolean).join(" · ")),
+      h("h2", { class: "detail-title" }, it.title),
+      h("div", { class: "detail-org" }, orgLine),
+      h("div", { class: "detail-dates" }, `${dateRange(it.start, it.end, it.expectedEnd)} · ${fmtDuration(months)}`),
+      pct != null
+        ? h("div", { class: "meter" },
+            h("div", { class: "meter-track", role: "progressbar", "aria-label": `${it.title} progress`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": pct },
+              h("div", { class: "meter-fill", style: `width:${pct}%` })),
+            h("strong", {}, `${pct}%`), "through")
+        : null,
+      it.note ? h("div", { class: "edu-note" }, it.note) : null,
+      it.highlights?.length ? h("ul", {}, it.highlights.map((t) => h("li", {}, t))) : null,
+      ...(it.research || []).map((r) =>
+        h("div", { class: "research" },
+          h("div", { class: "research-label" }, `Research · ${r.year}`),
+          h("div", { class: "research-title" }, r.title),
+          h("div", { class: "research-venue" }, `${r.authors} ${r.venue}`))),
+      context ? h("div", { class: "detail-context" }, context) : null,
+      h("div", { class: "detail-nav" },
+        h("button", { class: "btn", type: "button", disabled: i === 0, onclick: () => select(items[i - 1].key) }, "↑ Newer"),
+        h("button", { class: "btn", type: "button", disabled: i === items.length - 1, onclick: () => select(items[i + 1].key) }, "↓ Older")));
+  }
+
   function renderTimelineStatic() {
     const legend = [
       ["Work", KIND_COLOR.Work, 10],
       ["Education", KIND_COLOR.Education, 10],
       ["Certificate", KIND_COLOR.Certificate, 5],
     ];
-    $("#timeline-legend").replaceChildren(
+    fill($("#timeline-legend"), 
       ...legend.map(([k, c, hgt]) => h("span", {}, h("i", { style: `background:${c};height:${hgt}px` }), k)),
       h("span", {}, h("i", { style: `border:1.5px dashed ${KIND_COLOR.Education};background:none;box-sizing:border-box` }), "Expected"));
     tableView($("#timeline-table"), ["Type", "Title", "Organisation", "From", "To", "Duration"],
-      timelineItems().map((i) => [i.kind, i.title + (i.note ? ` (${i.note.toLowerCase()})` : ""), i.org, fmtYM(i.start),
+      TIMELINE.map((i) => [i.kind, i.title + (i.note ? ` (${i.note.toLowerCase()})` : ""), i.org, fmtYM(i.start),
         !i.end && i.expectedEnd ? `${fmtYM(i.expectedEnd)} (expected)` : fmtYM(i.end), fmtDuration(monthsSpan(i.start, i.end))]));
   }
 
@@ -328,7 +404,7 @@
     .sort((a, b) => catIndex(a.category) - catIndex(b.category) || a.since.localeCompare(b.since) || a.name.localeCompare(b.name));
 
   function renderFilters() {
-    $("#filters").replaceChildren(...["All", ...P.categories].map((c) =>
+    fill($("#filters"), ...["All", ...P.categories].map((c) =>
       h("button", {
         type: "button", class: "chip", "aria-pressed": String(c === filter),
         onclick: () => { filter = c; renderFilters(); renderTools(); renderToolsStatic(); renderProjects(); },
@@ -341,7 +417,9 @@
     if (!W) return;
     const list = filteredTools();
     const labelW = Math.min(150, Math.round(W * 0.34));
-    const rowH = 38, barH = 16, axisH = 24, right = 56, top = 20;
+    const barH = 16, axisH = 24, right = 56, top = 20;
+    const avail = box.clientHeight;
+    const rowH = avail > 120 ? Math.max(30, Math.min(64, Math.floor((avail - top - axisH) / Math.max(list.length, 6)))) : 38;
     const H = top + list.length * rowH + axisH;
     const y0 = Math.min(...P.tools.map((t) => startDate(t.since).getFullYear())); // fixed across filters
     const t0 = new Date(y0, 0, 1);
@@ -385,7 +463,7 @@
     });
 
     const cats = [...new Set(list.map((t) => t.category))];
-    $("#tools-legend").replaceChildren(...(cats.length > 1 ? cats : []).map((c) =>
+    fill($("#tools-legend"), ...(cats.length > 1 ? cats : []).map((c) =>
       h("span", {}, h("i", { style: `background:${catColor(c)}` }), c)));
   }
 
@@ -432,32 +510,13 @@
         })
       : [h("tr", {}, h("td", { class: "empty", colspan: 3 }, "No projects use these tools yet."))];
 
-    $("#projects-table").replaceChildren(h("thead", {}, head), h("tbody", {}, body));
+    fill($("#projects-table"), h("thead", {}, head), h("tbody", {}, body));
   }
 
-  // ═════════════════════════ Experience & education ═════════════════════════
-  function renderExperience() {
-    const latest = (emp) => emp.roles.map((r) => r.start).sort().at(-1);
-    const employers = [...P.experience].sort((a, b) => latest(b).localeCompare(latest(a)));
-    $("#experience-list").replaceChildren(...employers.map((emp) => {
-      const roles = [...emp.roles].sort((a, b) => b.start.localeCompare(a.start));
-      return h("div", { class: "employer-block" },
-        h("div", { class: "employer" },
-          h("div", { class: "employer-name" }, emp.employer),
-          h("div", { class: "employer-meta" }, `${emp.location ? `${emp.location} · ` : ""}${fmtDuration(unionMonths(emp.roles))} in total`)),
-        h("div", { class: "roles" }, roles.map((r) =>
-          h("div", { class: `job${r.end ? "" : " current"}` },
-            h("div", { class: "job-head" },
-              h("div", {}, h("span", { class: "job-role" }, r.title), r.type ? h("span", { class: "job-type" }, r.type) : null),
-              h("span", { class: "job-dates" }, `${dateRange(r.start, r.end)} · ${fmtDuration(monthsSpan(r.start, r.end))}`)),
-            r.team ? h("div", { class: "job-org" }, r.team) : null,
-            r.highlights?.length ? h("ul", {}, r.highlights.map((t) => h("li", {}, t))) : null))));
-    }));
-  }
-
+  // ═════════════════════════ Education ═════════════════════════
   function renderEducation() {
     const items = [...P.education].sort((a, b) => (!a.end ? -1 : !b.end ? 1 : b.start.localeCompare(a.start)));
-    $("#education-list").replaceChildren(...items.map((e) => {
+    fill($("#education-list"), ...items.map((e) => {
       const pct = !e.end && e.expectedEnd ? Math.round(progressByTime(e.start, e.expectedEnd) * 100) : null;
       return h("div", { class: "edu" },
         h("div", { class: "edu-head" },
@@ -480,16 +539,49 @@
     }));
 
     const certs = [...P.certificates].sort((a, b) => b.end.localeCompare(a.end));
-    $("#certificate-list").replaceChildren(...certs.map((c) =>
+    fill($("#certificate-list"), ...certs.map((c) =>
       h("div", { class: "cert" },
-        h("div", {}, h("div", { class: "cert-title" }, c.title), h("div", { class: "edu-meta" }, c.org)),
-        h("div", { class: "edu-meta", style: "white-space:nowrap" }, fmtYM(c.end)))));
+        h("div", {}, h("div", { class: "cert-title" }, c.title), h("div", { class: "edu-meta" }, `${c.org} · ${fmtDuration(monthsSpan(c.start, c.end))}`)),
+        h("div", { class: "edu-meta", style: "white-space:nowrap" }, `Completed ${fmtYM(c.end)}`))));
   }
 
-  // ═════════════════════════ Chrome: theme, views, nav, resize ═════════════════════════
+  // ═════════════════════════ Chrome: tabs, theme, views, resize ═════════════════════════
+  const TABS = [...document.querySelectorAll('[role="tab"]')];
+
+  function showTab(id, { focus = false } = {}) {
+    if (!TABS.some((t) => t.dataset.tab === id)) id = TABS[0].dataset.tab;
+    for (const t of TABS) {
+      const on = t.dataset.tab === id;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(`panel-${t.dataset.tab}`).hidden = !on; // panel ids differ from the hash, so the browser never jumps
+      if (on && focus) t.focus();
+    }
+    hideTip();
+    if (location.hash.slice(1) !== id) history.replaceState(null, "", `#${id}`);
+    scrollTo(0, 0); // the hash would otherwise jump past the top bar on small screens
+  }
+
+  function setupTabs() {
+    TABS.forEach((t, i) => {
+      t.addEventListener("click", () => showTab(t.dataset.tab));
+      t.addEventListener("keydown", (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+        if (to == null) return;
+        e.preventDefault();
+        showTab(TABS[(to + TABS.length) % TABS.length].dataset.tab, { focus: true });
+      });
+    });
+    addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+    showTab(location.hash.slice(1));
+  }
+
   function setupTheme() {
-    const btn = $("#theme-toggle"), label = $("#theme-label");
-    const sync = () => { label.textContent = document.documentElement.dataset.theme === "light" ? "Dark mode" : "Light mode"; };
+    const btn = $("#theme-toggle");
+    const sync = () => {
+      const light = document.documentElement.dataset.theme === "light";
+      btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    };
     btn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = next;
@@ -509,25 +601,15 @@
     });
   }
 
-  function setupNav() {
-    const links = [...document.querySelectorAll(".nav a")];
-    const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
-    const io = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (!visible) return;
-      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${visible.target.id}`));
-    }, { rootMargin: "-10% 0px -70% 0px" });
-    targets.forEach((t) => io.observe(t));
-  }
-
+  // Charts re-render when their box changes size (window resize, tab shown, view toggled).
   function setupResize() {
     const charts = [["#timeline-chart", renderTimeline], ["#tools-chart", renderTools]];
-    const widths = new Map();
+    const sizes = new Map();
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const w = Math.round(entry.contentRect.width);
-        if (widths.get(entry.target) === w) continue;
-        widths.set(entry.target, w);
+        const key = `${Math.round(entry.contentRect.width)}x${Math.round(entry.contentRect.height)}`;
+        if (sizes.get(entry.target) === key) continue;
+        sizes.set(entry.target, key);
         const render = charts.find(([sel]) => $(sel) === entry.target)?.[1];
         if (render) requestAnimationFrame(render);
       }
@@ -540,14 +622,14 @@
   renderKpis();
   renderAbout();
   renderTimelineStatic();
+  renderDetail();
   renderFilters();
   renderToolsStatic();
   renderProjects();
-  renderExperience();
   renderEducation();
+  setupTabs();
   setupTheme();
   setupViews();
-  setupNav();
   setupResize(); // also does the first chart render
-  addEventListener("scroll", hideTip, { passive: true });
+  addEventListener("scroll", hideTip, { passive: true, capture: true });
 })();

@@ -6,12 +6,14 @@ My personal site, built as a dashboard: who I am, where I'm heading, my toolkit,
 
 ## What's on the site
 
-- **Headline numbers**: experience in data, tools, certificates, postgraduate progress (all computed from the data, so they stay current)
-- **About** and **Where I'm heading**
-- **Career timeline**: work, education and certificates over time
-- **Toolkit over time** and **project pipeline** (Planned → Building → Shipped), filterable by category
-- **Experience** and **Education & research**
-- **Contact**: email, LinkedIn, GitHub and CV
+A tabbed dashboard that fills the window (laid out for 1280×720 and up, stacked on phones):
+
+- **Overview**: headline numbers (experience in data, tools, certificates, postgraduate progress, all computed from the data so they stay current), about, where I'm heading, contact
+- **Career**: timeline of work, education and certificates; select a row to see its details
+- **Toolkit & projects**: toolkit over time and the project pipeline (Planned → Building → Shipped), filterable by category
+- **Education**: degrees, research and certificates
+
+Each tab has its own link: `#overview`, `#career`, `#toolkit`, `#education`.
 
 ## How it's built
 
