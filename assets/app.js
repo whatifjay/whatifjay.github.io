@@ -186,27 +186,95 @@
     const latestCert = [...P.certificates].sort((a, b) => b.end.localeCompare(a.end))[0];
     const study = P.education.find((e) => !e.end && e.expectedEnd);
 
-    const tile = (label, value, unit, foot, extra) =>
-      h("article", { class: "card kpi" },
-        h("div", { class: "kpi-label" }, label),
-        h("div", { class: "kpi-value" }, value, unit ? h("small", {}, unit) : null),
+    // A tile with `more` is a button that opens a detail box under it, so the card seems to grow.
+    const tile = (key, label, value, unit, foot, extra, more) => {
+      const face = [
+        h("span", { class: "kpi-label" }, label, more ? h("span", { class: "kpi-chevron", "aria-hidden": "true" }) : null),
+        h("span", { class: "kpi-value" }, value, unit ? h("small", {}, unit) : null),
         extra || null,
-        h("div", { class: "kpi-foot" }, foot));
+        h("span", { class: "kpi-foot" }, foot)];
+      if (!more) return h("div", { class: "kpi-wrap" }, h("article", { class: "card kpi" }, face));
+      return h("div", { class: "kpi-wrap", "data-kpi": key },
+        h("button", { type: "button", class: "card kpi", "aria-expanded": "false", "aria-controls": `kpi-more-${key}` }, face),
+        h("div", { class: "card kpi-more", id: `kpi-more-${key}`, role: "region", "aria-label": `${label}: details`, hidden: "" },
+          more.body,
+          h("button", { type: "button", class: "kpi-jump", "data-jump": more.tab }, more.jump, " →")));
+    };
+    const row = (main, sub, aside, dot, inline) => h("li", { class: inline ? "kpi-row inline" : "kpi-row" },
+      dot ? h("i", { class: "kpi-dot", style: `background:${dot}` }) : null,
+      h("span", { class: "kpi-row-main" }, main, [].concat(sub || []).map((line) => h("span", { class: "kpi-row-sub" }, line))),
+      aside ? h("span", { class: "kpi-row-aside" }, aside) : null);
+
+    const byStartDesc = (a, b) => b.start.localeCompare(a.start);
+    const experienceMore = {
+      tab: "career", jump: "Open the career timeline",
+      body: [
+        h("ul", { class: "kpi-list" }, [...roles].sort(byStartDesc).map((r) =>
+          row(r.title, [r.employer, dateRange(r.start, r.end)], shortDuration(monthsSpan(r.start, r.end)),
+            r.end ? null : "var(--mark-work)"))),
+        h("p", { class: "kpi-note" }, `${fmtDuration(months)} in total. Months where roles overlap are counted once.`)],
+    };
+    const toolsMore = {
+      tab: "toolkit", jump: "Open the toolkit chart",
+      body: P.categories.flatMap((c) => {
+        const list = P.tools.filter((t) => t.category === c).sort((a, b) => a.since.localeCompare(b.since) || a.name.localeCompare(b.name));
+        return list.length ? [
+          h("div", { class: "kpi-group" }, c),
+          h("ul", { class: "kpi-list" }, list.map((t) =>
+            row(t.name, (t.where || []).join(" · "), `since ${fmtYM(t.since)}`, catColor(c), true)))] : [];
+      }),
+    };
+    const certsMore = {
+      tab: "education", jump: "Open education & certificates",
+      body: h("ul", { class: "kpi-list" }, [...P.certificates].sort((a, b) => b.end.localeCompare(a.end)).map((c) =>
+        row(safeUrl(c.url) ? h("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener" }, c.title, " ↗") : c.title,
+          c.org, fmtYM(c.end)))),
+    };
 
     const tiles = [
-      tile("Experience in data", (months / 12).toFixed(1), "years", firstStart ? `In data roles since ${fmtYM(firstStart)}` : ""),
-      tile("Tools in my stack", P.tools.length, null, `${atWork} used at work`),
-      tile("Certificates", P.certificates.length, null, latestCert ? `Latest: ${latestCert.org}, ${fmtYM(latestCert.end)}` : ""),
+      tile("experience", "Experience in data", (months / 12).toFixed(1), "years", firstStart ? `In data roles since ${fmtYM(firstStart)}` : "", null, experienceMore),
+      tile("tools", "Tools in my stack", P.tools.length, null, `${atWork} used at work`, null, toolsMore),
+      tile("certificates", "Certificates", P.certificates.length, null, latestCert ? `Latest: ${latestCert.org}, ${fmtYM(latestCert.end)}` : "", null, certsMore),
     ];
     if (study) {
       const pct = Math.round(progressByTime(study.start, study.expectedEnd) * 100);
-      tiles.push(tile("Postgraduate progress", pct, "%", `${study.org} · ends ${fmtYM(study.expectedEnd)}`,
-        h("div", { class: "meter" },
-          h("div", { class: "meter-track", role: "progressbar", "aria-label": `${study.title} progress`,
+      tiles.push(tile("study", "Postgraduate progress", pct, "%", `${study.org} · ends ${fmtYM(study.expectedEnd)}`,
+        h("span", { class: "meter" },
+          h("span", { class: "meter-track", role: "progressbar", "aria-label": `${study.title} progress`,
             "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": pct },
-            h("div", { class: "meter-fill", style: `width:${pct}%` })))));
+            h("span", { class: "meter-fill", style: `width:${pct}%` })))));
     }
     fill($("#kpis"), ...tiles);
+  }
+
+  // One tile open at a time; closes on a second click, Escape, a click elsewhere or a tab change.
+  function closeKpi({ focus = false } = {}) {
+    const open = $(".kpi-wrap.open");
+    if (!open) return;
+    open.classList.remove("open");
+    const btn = open.querySelector(".kpi");
+    btn.setAttribute("aria-expanded", "false");
+    open.querySelector(".kpi-more").hidden = true;
+    if (focus) btn.focus();
+  }
+  function openKpi(wrap) {
+    closeKpi();
+    wrap.classList.add("open");
+    wrap.querySelector(".kpi").setAttribute("aria-expanded", "true");
+    const more = wrap.querySelector(".kpi-more");
+    more.hidden = false;
+  }
+  function setupKpis() {
+    $("#kpis").addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump]");
+      if (jump) { closeKpi(); showTab(jump.dataset.jump); return; }
+      const btn = e.target.closest("button.kpi");
+      if (!btn) return;
+      const wrap = btn.closest(".kpi-wrap");
+      if (wrap.classList.contains("open")) closeKpi(); else openKpi(wrap);
+    });
+    document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".kpi-wrap.open")) closeKpi(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".kpi-wrap.open")) closeKpi({ focus: true }); });
   }
 
   function renderAbout() {
@@ -580,6 +648,7 @@
       if (on && focus) t.focus();
     }
     hideTip();
+    closeKpi();
     if (location.hash.slice(1) !== id) history.replaceState(null, "", `#${id}`);
     scrollTo(0, 0); // the hash would otherwise jump past the top bar on small screens
   }
@@ -649,6 +718,7 @@
   renderToolsStatic();
   renderProjects();
   renderEducation();
+  setupKpis();
   setupTabs();
   setupTheme();
   setupViews();
