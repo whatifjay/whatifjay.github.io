@@ -1,4 +1,14 @@
-/* ── Tokens ─────────────────────────────────────────────── */
+/* ── Tokens ─────────────────────────────────────────────
+   Neutral black / white backgrounds; cool "blueish" hues for accents and data.
+   Every chart colour was checked with the dataviz palette validator
+   (surfaces #191919 dark, #ffffff light):
+   - categories cyan · navy · sea-green · violet, in this order: adjacent pairs
+     ΔE ≥ 25 light / ≥ 15 dark (normal vision), ≥ 14 colour-blind. The closest
+     non-adjacent pair (cyan / sea-green, ΔE 8.5) is never side by side, and
+     the toolkit chart labels each group, so colour is never the only cue.
+   - timeline work / education (blue / teal): ΔE 18.8 light, 17.5 dark.
+   - light-mode cyan and sea-green sit under 3:1 contrast: covered by the
+     visible labels and table views. */
 :root {
   color-scheme: dark;
   --page: #0b0b0b;
@@ -10,16 +20,17 @@
   --axis: #474747;
   --border: rgba(255, 255, 255, 0.10);
 
-  /* Categorical slots (dark steps) */
-  --series-1: #338ced;
-  --series-2: #e76624;
-  --series-3: #00a888;
-  --series-4: #d28e05;
-  --series-6: #0aac23;
-  --series-7: #9887ef;
+  --accent: #3d8bf0;
+  --on-accent: #0b0b0b;
+  --track: #1b3358;
 
-  --accent: var(--series-1);
-  --track: #0f4a96;
+  --cat-1: #0aa6c4; /* cyan */
+  --cat-2: #4a72d6; /* navy */
+  --cat-3: #26b39a; /* sea-green */
+  --cat-4: #9d7ff0; /* violet */
+  --mark-work: #3d8bf0;   /* blue */
+  --mark-edu: #13b5ad;    /* teal */
+
   --radius: 12px;
   --gap: 14px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,20 +41,22 @@
   --page: #f4f4f4;
   --surface: #ffffff;
   --surface-2: #f2f2f2;
-  --text: #191919;
-  --text-2: #666666;
+  --text: #0f1e3d;
+  --text-2: #586178;
   --grid: #e7e7e7;
   --axis: #c2c2c2;
   --border: rgba(11, 11, 11, 0.10);
 
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-6: #008a17;
-  --series-7: #6a4ce2;
+  --accent: #2b6fd6;
+  --on-accent: #ffffff;
+  --track: #d6e4f8;
 
-  --track: #cce3fd;
+  --cat-1: #0aa8c8;
+  --cat-2: #1e4fa8;
+  --cat-3: #2bb39a;
+  --cat-4: #7c4ddb;
+  --mark-work: #2b6fd6;
+  --mark-edu: #00a19b;
 }
 
 /* ── Base ───────────────────────────────────────────────── */
@@ -76,7 +89,7 @@ button { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; }
 .avatar {
   width: 34px; height: 34px; flex: none; border-radius: 9px;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--on-accent);
   display: grid; place-items: center;
   font-weight: 600; font-size: 13px; letter-spacing: 0.02em;
   background-size: cover; background-position: center;
@@ -150,7 +163,7 @@ button { font: inherit; color: inherit; }
   padding: 6px 12px; font-size: 13px; text-decoration: none; color: var(--text); cursor: pointer;
 }
 .btn:hover { border-color: var(--text-2); }
-.btn.primary { background: var(--accent); border-color: transparent; color: #fff; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { filter: brightness(1.1); }
 
 .heading-list { margin: 0; display: grid; gap: 14px; align-content: start; }
@@ -169,6 +182,7 @@ button { font: inherit; color: inherit; }
 .chart text { font-family: var(--font); font-size: 12px; fill: var(--text-2); }
 .chart .label-strong { fill: var(--text); }
 .chart .tick { font-variant-numeric: tabular-nums; }
+.chart .group-label { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; fill: var(--text-2); }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .baseline { stroke: var(--axis); stroke-width: 1; }
 .chart .mark { transition: opacity 120ms; }
@@ -195,6 +209,9 @@ button { font: inherit; color: inherit; }
 .detail-title { font-size: 18px; font-weight: 650; line-height: 1.25; }
 .detail-org { color: var(--text-2); margin-top: 2px; }
 .detail-dates { font-size: 13px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.detail-link { margin-top: 12px; }
+.cert-title a { text-decoration: none; }
+.cert-title a:hover { text-decoration: underline; }
 .detail ul { margin: 12px 0 0; padding-left: 18px; color: var(--text-2); }
 .detail li { margin: 4px 0; }
 .detail li::marker { color: var(--axis); }
@@ -234,9 +251,11 @@ button { font: inherit; color: inherit; }
 .project-meta b { font-weight: 500; color: var(--text); }
 .cat { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cat i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.uses { display: grid; gap: 3px; white-space: nowrap; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag { font-size: 11px; color: var(--text-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+.tag.strong { color: var(--text); background: var(--surface-2); display: inline-flex; align-items: center; gap: 5px; }
+.tag.strong i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.uses { display: flex; flex-wrap: wrap; gap: 4px; white-space: nowrap; }
 .status-pill {
   display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px 1px 8px; font-size: 12px;

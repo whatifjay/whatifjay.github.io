@@ -63,10 +63,15 @@
   }
 
   // ── Categories → fixed colour slots (colour follows the category, never its rank) ──
+  // Colours are validated in style.css. Category colour follows the category, never its rank.
   const catIndex = (c) => P.categories.indexOf(c);
-  const catColor = (c) => (catIndex(c) >= 0 ? `var(--series-${catIndex(c) + 1})` : "var(--text-2)");
+  const catColor = (c) => (catIndex(c) >= 0 ? `var(--cat-${catIndex(c) + 1})` : "var(--text-2)");
   const toolCategory = new Map(P.tools.map((t) => [t.name.toLowerCase(), t.category]));
-  const KIND_COLOR = { Work: "var(--series-7)", Education: "var(--series-6)", Certificate: "var(--series-6)" };
+  const KIND_COLOR = { Work: "var(--mark-work)", Education: "var(--mark-edu)", Certificate: "var(--mark-edu)" };
+  // Certificates may only have a completion month.
+  const itemDates = (it) => (it.pointInTime
+    ? `Completed ${fmtYM(it.end)}`
+    : `${dateRange(it.start, it.end, it.expectedEnd)} · ${fmtDuration(monthsSpan(it.start, it.end))}`);
 
   const allRoles = () => P.experience.flatMap((e) => e.roles.map((r) => ({ ...r, employer: e.employer })));
 
@@ -241,7 +246,7 @@
         kind: "Education", title: e.title, org: e.org, start: e.start, end: e.end,
         type: e.kind, expectedEnd: e.expectedEnd, note: e.note, research: e.research,
       })),
-      ...P.certificates.map((c) => ({ kind: "Certificate", title: c.title, org: c.org, start: c.start, end: c.end })),
+      ...P.certificates.map((c) => ({ kind: "Certificate", title: c.title, org: c.org, start: c.start || c.end, end: c.end, pointInTime: !c.start, url: c.url })),
     ]
       .map((it) => ({ ...it, key: `${it.kind}|${it.title}|${it.start}` }))
       .sort((a, b) => b.start.localeCompare(a.start) || a.kind.localeCompare(b.kind)); // most recent first
@@ -302,7 +307,9 @@
       const t1El = s("text", { class: "label-strong", x: 0, y: cy - 3 }, it.title);
       const t2El = s("text", { x: 0, y: cy + 12, style: "font-size:11px" }, it.kind === "Certificate" ? `${it.org} · Certificate` : it.org);
       const xa = x(startDate(it.start)), xb = x(endDate(it.end));
-      const bar = s("rect", { class: "mark", x: xa, y: cy - barH / 2, width: Math.max(6, xb - xa), height: barH, rx: Math.min(4, barH / 2), style: `fill:${color}` });
+      const bar = it.pointInTime
+        ? s("circle", { class: "mark", cx: (xa + xb) / 2, cy, r: 5, style: `fill:${color};stroke:var(--surface);stroke-width:2` })
+        : s("rect", { class: "mark", x: xa, y: cy - barH / 2, width: Math.max(6, xb - xa), height: barH, rx: Math.min(4, barH / 2), style: `fill:${color}` });
       const marks = [bar];
       svg.append(t1El, t2El, bar);
       if (!it.end && it.expectedEnd) {
@@ -314,14 +321,14 @@
       }
       const hit = s("rect", { class: "hit clickable", x: 0, y: cy - rowH / 2, width: W, height: rowH, "data-key": it.key, role: "button",
         "aria-pressed": String(it.key === selectedKey),
-        "aria-label": `${it.kind}: ${it.title}, ${it.org}, ${dateRange(it.start, it.end, it.expectedEnd)}. Press Enter for details.` });
+        "aria-label": `${it.kind}: ${it.title}, ${it.org}, ${itemDates(it)}. Press Enter for details.` });
       svg.append(hit);
       truncate(t1El, labelW - 14);
       truncate(t2El, labelW - 14);
       interactive(hit, marks, () => ({
         title: it.kind,
         rows: [{ color, value: it.title }],
-        notes: [it.org, `${dateRange(it.start, it.end, it.expectedEnd)} · ${fmtDuration(monthsSpan(it.start, it.end))}`, it.note],
+        notes: [it.org, itemDates(it), it.note],
       }));
       hit.addEventListener("pointerenter", () => bands[i].classList.add("hovered"));
       hit.addEventListener("pointerleave", () => bands[i].classList.remove("hovered"));
@@ -346,7 +353,6 @@
     const items = TIMELINE;
     const i = items.findIndex((it) => it.key === selectedKey);
     const it = items[i];
-    const months = monthsSpan(it.start, it.end);
     const orgLine = [it.org, it.team, it.location].filter(Boolean).join(" · ");
 
     let context = null;
@@ -362,7 +368,8 @@
       h("div", { class: "detail-kicker" }, h("i", { style: `background:${KIND_COLOR[it.kind]}` }), [it.kind, it.type].filter(Boolean).join(" · ")),
       h("h2", { class: "detail-title" }, it.title),
       h("div", { class: "detail-org" }, orgLine),
-      h("div", { class: "detail-dates" }, `${dateRange(it.start, it.end, it.expectedEnd)} · ${fmtDuration(months)}`),
+      h("div", { class: "detail-dates" }, itemDates(it)),
+      safeUrl(it.url) ? h("div", { class: "detail-link" }, h("a", { class: "btn", href: safeUrl(it.url), target: "_blank", rel: "noopener" }, "View certificate ↗")) : null,
       pct != null
         ? h("div", { class: "meter" },
             h("div", { class: "meter-track", role: "progressbar", "aria-label": `${it.title} progress`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": pct },
@@ -392,8 +399,8 @@
       ...legend.map(([k, c, hgt]) => h("span", {}, h("i", { style: `background:${c};height:${hgt}px` }), k)),
       h("span", {}, h("i", { style: `border:1.5px dashed ${KIND_COLOR.Education};background:none;box-sizing:border-box` }), "Expected"));
     tableView($("#timeline-table"), ["Type", "Title", "Organisation", "From", "To", "Duration"],
-      TIMELINE.map((i) => [i.kind, i.title + (i.note ? ` (${i.note.toLowerCase()})` : ""), i.org, fmtYM(i.start),
-        !i.end && i.expectedEnd ? `${fmtYM(i.expectedEnd)} (expected)` : fmtYM(i.end), fmtDuration(monthsSpan(i.start, i.end))]));
+      TIMELINE.map((i) => [i.kind, i.title + (i.note ? ` (${i.note.toLowerCase()})` : ""), i.org, i.pointInTime ? "—" : fmtYM(i.start),
+        !i.end && i.expectedEnd ? `${fmtYM(i.expectedEnd)} (expected)` : fmtYM(i.end), i.pointInTime ? "—" : fmtDuration(monthsSpan(i.start, i.end))]));
   }
 
   // ═════════════════════════ Filtered: toolkit + projects ═════════════════════════
@@ -416,18 +423,28 @@
     const W = box.clientWidth;
     if (!W) return;
     const list = filteredTools();
+    // Rows: a label row per category, then its tools.
+    const rows = [];
+    let prev = null;
+    for (const tool of list) { // list is sorted by category
+      if (tool.category !== prev) { rows.push({ header: tool.category }); prev = tool.category; }
+      rows.push(tool);
+    }
+    const heads = rows.filter((r) => r.header).length;
     const labelW = Math.min(150, Math.round(W * 0.34));
-    const barH = 16, axisH = 24, right = 56, top = 20;
+    const barH = 16, axisH = 24, right = 56, top = 20, headH = 26;
     const avail = box.clientHeight;
-    const rowH = avail > 120 ? Math.max(30, Math.min(64, Math.floor((avail - top - axisH) / Math.max(list.length, 6)))) : 38;
-    const H = top + list.length * rowH + axisH;
+    const rowH = avail > 120
+      ? Math.max(30, Math.min(60, Math.floor((avail - top - axisH - heads * headH) / Math.max(list.length, 6))))
+      : 36;
+    const plotBottom = top + heads * headH + list.length * rowH;
+    const H = plotBottom + axisH;
     const y0 = Math.min(...P.tools.map((t) => startDate(t.since).getFullYear())); // fixed across filters
     const t0 = new Date(y0, 0, 1);
     const plotW = W - labelW - right;
     const x = (d) => labelW + ((d - t0) / (NOW - t0)) * plotW;
-    const plotBottom = top + list.length * rowH;
 
-    const svg = s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Toolkit: time since first use of each tool" });
+    const svg = s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Toolkit: time since first use of each tool, grouped by category" });
     box.replaceChildren(svg);
 
     const years = NOW.getFullYear() - y0 + 1;
@@ -442,16 +459,23 @@
       s("line", { class: "baseline", x1: bx, x2: bx, y1: top - 4, y2: plotBottom }),
       s("text", { x: bx, y: top - 8, "text-anchor": "middle" }, "Today"));
 
-    list.forEach((t, i) => {
-      const cy = top + i * rowH + rowH / 2;
+    let y = top;
+    for (const r of rows) {
+      if (r.header) {
+        svg.append(s("text", { class: "group-label", x: 0, y: y + headH - 8 }, r.header));
+        y += headH;
+        continue;
+      }
+      const t = r;
+      const cy = y + rowH / 2;
       const months = monthsSpan(t.since, null);
       const name = s("text", { class: "label-strong", x: 0, y: cy - 3 }, t.name);
       const where = s("text", { x: 0, y: cy + 12, style: "font-size:11px" }, (t.where || []).join(" · "));
       const xa = x(startDate(t.since));
       const bar = s("path", { class: "mark", d: barRoundLeft(xa, cy - barH / 2, Math.max(4, bx - xa), barH), style: `fill:${catColor(t.category)}` });
       const val = s("text", { x: bx + 8, y: cy + 4 }, shortDuration(months));
-      const hit = s("rect", { class: "hit", x: 0, y: cy - rowH / 2, width: W, height: rowH,
-        "aria-label": `${t.name}: used since ${fmtYM(t.since)}, ${fmtDuration(months)}, at ${(t.where || []).join(", ")}` });
+      const hit = s("rect", { class: "hit", x: 0, y, width: W, height: rowH,
+        "aria-label": `${t.name} (${t.category}): used since ${fmtYM(t.since)}, ${fmtDuration(months)}, at ${(t.where || []).join(", ")}` });
       svg.append(name, where, bar, val, hit);
       truncate(name, labelW - 12);
       truncate(where, labelW - 12);
@@ -460,11 +484,8 @@
         rows: [{ color: catColor(t.category), value: fmtDuration(months), label: `since ${fmtYM(t.since)}` }],
         notes: [t.category, t.where?.length ? `Used at: ${t.where.join(", ")}` : null],
       }));
-    });
-
-    const cats = [...new Set(list.map((t) => t.category))];
-    fill($("#tools-legend"), ...(cats.length > 1 ? cats : []).map((c) =>
-      h("span", {}, h("i", { style: `background:${catColor(c)}` }), c)));
+      y += rowH;
+    }
   }
 
   function renderToolsStatic() {
@@ -502,10 +523,9 @@
               h("div", { class: "muted" }, p.goal),
               p.dataset ? h("div", { class: "project-meta" }, "Data: ", h("b", {}, p.dataset)) : null,
               h("div", { class: "tags" }, (p.techniques || []).map((t) => h("span", { class: "tag" }, t)))),
-            h("td", {}, h("div", { class: "uses" }, (p.tools || []).map((t) => {
-              const cat = toolCategory.get(t.toLowerCase());
-              return h("div", { class: "cat" }, h("i", { style: `background:${cat ? catColor(cat) : "var(--axis)"}` }), t);
-            }))),
+            h("td", {}, h("div", { class: "uses" }, (p.tools || []).map((t) => toolCategory.has(t.toLowerCase())
+              ? h("span", { class: "tag strong" }, h("i", { style: `background:${catColor(toolCategory.get(t.toLowerCase()))}` }), t)
+              : h("span", { class: "tag", title: "Not in my toolkit yet: learning it for this project" }, t)))),
             h("td", {}, h("span", { class: "status-pill" }, statusIcon(p.status), p.status)));
         })
       : [h("tr", {}, h("td", { class: "empty", colspan: 3 }, "No projects use these tools yet."))];
@@ -541,7 +561,9 @@
     const certs = [...P.certificates].sort((a, b) => b.end.localeCompare(a.end));
     fill($("#certificate-list"), ...certs.map((c) =>
       h("div", { class: "cert" },
-        h("div", {}, h("div", { class: "cert-title" }, c.title), h("div", { class: "edu-meta" }, `${c.org} · ${fmtDuration(monthsSpan(c.start, c.end))}`)),
+        h("div", {},
+          h("div", { class: "cert-title" }, safeUrl(c.url) ? h("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener" }, c.title, " ↗") : c.title),
+          h("div", { class: "edu-meta" }, c.start ? `${c.org} · ${fmtDuration(monthsSpan(c.start, c.end))}` : c.org)),
         h("div", { class: "edu-meta", style: "white-space:nowrap" }, `Completed ${fmtYM(c.end)}`))));
   }
 

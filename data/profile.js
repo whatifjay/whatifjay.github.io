@@ -156,10 +156,28 @@ window.PROFILE = {
     },
   ],
 
+  // url: public certificate link. Omit start when you only know the completion month.
   certificates: [
-    { title: "Generative AI for Data Analysts Specialization", org: "IBM", start: "2024-09", end: "2025-01" },
-    { title: "Google Data Analytics Specialization", org: "Google", start: "2024-02", end: "2024-05" },
-    { title: "Prompt Engineering for ChatGPT", org: "Vanderbilt University", start: "2023-11", end: "2024-01" },
+    {
+      title: "Prompt Engineering for ChatGPT",
+      org: "Vanderbilt University",
+      end: "2025-02",
+      url: "https://www.coursera.org/account/accomplishments/verify/RO8J8LDUPIEA",
+    },
+    {
+      title: "Generative AI for Data Analysts Specialization",
+      org: "IBM",
+      start: "2024-09",
+      end: "2024-10",
+      url: "https://www.coursera.org/account/accomplishments/specialization/KZF8NKMP6TRJ",
+    },
+    {
+      title: "Google Data Analytics Specialization",
+      org: "Google",
+      start: "2023-06",
+      end: "2023-08",
+      url: "https://www.coursera.org/account/accomplishments/specialization/certificate/LQGZCTUQTQZ4",
+    },
   ],
 
   // Status: Planned → Building → Shipped. Public data only. Add url once there's a repo.
